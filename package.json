@@ -1,0 +1,24 @@
+{
+  "name": "farms-pipeline",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "seed": "node -r dotenv/config --loader ts-node/esm src/ingest/seed.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@farm/schema": "file:../farms-schema/farm-schema-1.0.0.tgz",
+    "@types/node": "^24.2.1",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^17.2.1",
+    "pg": "^8.16.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2",
+    "uuid": "^11.1.0",
+    "zod": "^4.0.17"
+  }
+}
