@@ -1,2 +1,5 @@
 import { Pool } from "pg";
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 2 });
+
+// Pipeline uses write-enabled connection
+const connectionString = process.env.DATABASE_WRITE_URL!;
+export const pool = new Pool({ connectionString, max: 2 });

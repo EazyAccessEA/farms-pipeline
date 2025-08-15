@@ -1,10 +1,15 @@
 {
   "name": "farms-pipeline",
   "version": "1.0.0",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "seed": "node -r dotenv/config --loader ts-node/esm src/ingest/seed.ts"
+    "seed": "tsx --env-file=.env src/ingest/seed.ts",
+    "csv": "tsx --env-file=.env src/ingest/csv.ts",
+    "crawl": "tsx --env-file=.env src/ingest/crawl.ts",
+    "crawl:advanced": "tsx --env-file=.env src/ingest/crawl-advanced.ts",
+    "crawl:test": "tsx --env-file=.env src/ingest/crawl-test.ts"
   },
   "keywords": [],
   "author": "",
@@ -13,10 +18,12 @@
   "dependencies": {
     "@farm/schema": "file:../farms-schema/farm-schema-1.0.0.tgz",
     "@types/node": "^24.2.1",
+    "crawl4ai": "^1.0.1",
     "csv-parse": "^6.1.0",
-    "dotenv": "^17.2.1",
+    "dotenv": "^16.4.5",
     "pg": "^8.16.3",
     "ts-node": "^10.9.2",
+    "tsx": "^4.19.2",
     "typescript": "^5.9.2",
     "uuid": "^11.1.0",
     "zod": "^4.0.17"
